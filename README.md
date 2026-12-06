@@ -1,48 +1,77 @@
-<<<<<<< HEAD
 # EarthSignal
 
-EarthSignal is a scientific Earth-observation web application for investigating multi-decadal precipitation trends, regional differences, and candidate atmospheric mechanisms across the African Sahel over the **1998–2025** observation window. Built as an accessible, dark-theme frontend with strict provenance tracking and explicit uncertainty reporting, it pairs interactive maps, statistical time-series charts, and a structured scientific Evidence Report without requiring login, cookies, or tracking.
+**EarthSignal** is a web application for exploring multi-decade precipitation trends in the African Sahel across the **1998–2025** observation window. It lets you compare regions, examine candidate atmospheric mechanisms, and assemble a structured, printable evidence report, with every value labelled by its data provenance and uncertainty.
 
-> **Mock mode is the default.** Out of the box (`VITE_USE_MOCK=true`), EarthSignal intercepts API calls in the browser with Mock Service Worker (MSW) and serves deterministic, synthetic fixtures (`is_illustrative: true`). A visible `Mock data` badge appears in the top bar and synthetic values carry inline `(illustrative)` / `ILLUSTRATIVE` markers. No real NASA or ESA data is processed in mock mode.
+It is built as an accessible, dark-theme single-page app. It needs no login, sets no cookies, and includes no analytics by default.
+
+![Status](https://img.shields.io/badge/status-MVP-blue) ![Mode](https://img.shields.io/badge/default-mock%20data-yellow) ![Window](https://img.shields.io/badge/window-1998--2025-green)
+
+> **Default mode is mock data.** Out of the box (`VITE_USE_MOCK=true`), the app serves deterministic, synthetic fixtures through Mock Service Worker. Every mock value is marked `is_illustrative` and displayed with an `Illustrative` or `Mock data` label. No real NASA or ESA data is processed in mock mode.
 
 ---
 
-## Quick Start
+## What you can do with it
+
+| Goal | Where to go |
+| :--- | :--- |
+| Understand the research question and the study area | **Overview** (`/`) |
+| Examine a precipitation time series and its trend statistics | **Trend Explorer** (`/workspace/trend`) |
+| Test candidate mechanisms (moisture, convection, dust) | **Atmospheric Investigator** (`/workspace/atmosphere`) |
+| Compare Western, Central, and Eastern Sahel side by side | **Regional Comparison** (`/workspace/regional`) |
+| Export a six-section scientific summary | **Evidence Report** (`/report`) |
+
+Settings such as variable, region, and period are stored in the URL, so any view can be bookmarked or shared. Unknown paths redirect to the Overview, and `/workspace` redirects to `/workspace/trend`.
+
+---
+
+## Quick start
 
 ### Prerequisites
 
-- **Node.js LTS** (v20+ recommended)
-- **npm** (bundled with Node.js LTS)
+- **Node.js LTS** (v20 or newer), which includes **npm**
 
-### Run Locally (Mock Mode)
+### Run locally
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/asssilch2006/earthsignal.git
 cd earthsignal
-npm ci
+npm install
 cp .env.example .env
 npm run dev
 ```
 
-Open **`http://localhost:3000`** in your browser. You will immediately see the Overview screen and can click **Start Investigation** to explore the 1998–2025 mock data across all workspace tabs and the Evidence Report.
+On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp`.
+
+Open **http://localhost:3000**. You will see the Overview. Click **Start Investigation** to explore the mock data.
+
+### Configure the map (optional)
+
+The default basemap is NASA GIBS satellite imagery, which shows no place names. To show country and city names, set a streets-style tile provider in `.env`:
+
+```dotenv
+VITE_MAP_TILE_URL=https://api.maptiler.com/maps/streets-v2/256/{z}/{x}/{y}.png?key=YOUR_MAPTILER_KEY
+VITE_MAP_ATTRIBUTION=© MapTiler © OpenStreetMap contributors
+```
+
+Then update the Content Security Policy in `vercel.json` and `public/_headers` so that `https://api.maptiler.com` is allowed in `img-src` and `connect-src`. Restrict your key by HTTP referrer in the provider's dashboard. Never commit `.env` to Git; it is already listed in `.gitignore`.
 
 ---
 
 ## Commands
 
-| Command | Description |
+| Command | What it does |
 | :--- | :--- |
-| `npm run dev` | Start the local Vite development server on `http://localhost:3000` (mock mode enabled by `.env`). |
-| `npm run build` | Run strict TypeScript checking (`tsc --noEmit`) and compile the production static bundle into `dist/`. |
-| `npm run preview` | Serve the compiled `dist/` bundle locally to verify production behavior and routing. |
-| `npm run typecheck` | Run TypeScript strict type checking (`tsc --noEmit`) without emitting build artifacts. |
-| `npm run lint` | Run ESLint across the codebase, including React Hooks and `jsx-a11y` accessibility rules. |
-| `npm run test` | Run the Vitest unit, component, and MSW integration test suite. |
-| `npm run test:e2e` | Run the Playwright end-to-end, keyboard navigation, responsive touch-target, reflow, and axe-core WCAG 2.2 AA suites. |
-| `npm run check:contrast` | Verify Bioluminescence WCAG 2.2 AA contrast ratios, colour-vision-deficiency series separation, palette purity, and non-causal copy guardrails. |
-| `npm run msw:init` | Generate or refresh the Mock Service Worker browser script in `public/mockServiceWorker.js`. |
+| `npm run dev` | Start the development server on `http://localhost:3000` |
+| `npm run build` | Type-check and compile the production bundle into `dist/` |
+| `npm run preview` | Serve `dist/` locally to test the production build |
+| `npm run typecheck` | Run strict TypeScript checks without building |
+| `npm run lint` | Run ESLint, including React Hooks and accessibility rules |
+| `npm run test` | Run the unit, component, and integration test suite (Vitest) |
+| `npm run test:e2e` | Run end-to-end, keyboard, responsive, and accessibility tests (Playwright) |
+| `npm run check:contrast` | Verify WCAG 2.2 AA contrast and non-causal wording rules |
+| `npm run msw:init` | Refresh the mock service worker in `public/` |
 
-To validate a live staging or production backend against the frontend Zod schemas, run:
+To validate a live backend against the frontend schemas:
 
 ```bash
 API_BASE_URL=https://api.example.org npx tsx scripts/contract-check.ts
@@ -50,49 +79,66 @@ API_BASE_URL=https://api.example.org npx tsx scripts/contract-check.ts
 
 ---
 
-## Routes
+## Deployment
 
-| Route | Screen / Section | Purpose |
+EarthSignal compiles to a static site, so any static host with SPA rewrites works. Configuration is included for:
+
+- **Vercel**, through `vercel.json`
+- **Netlify**, through `public/_redirects` and `public/_headers`
+
+**Important:** Vite embeds every `VITE_*` variable at build time, not at runtime. Add them to your host's environment settings, then trigger a new build whenever one changes.
+
+| Variable | Purpose | Example |
 | :--- | :--- | :--- |
-| `/` | Overview | Research question, featured 1998–2025 Sahel investigation, study area overview, dataset status, and entry point. |
-| `/workspace/trend` | Investigation Workspace — Trend Explorer | Variable/region/period selection (1998–2025), study area map, JJAS time series, Modified Mann–Kendall & Sen's slope statistics, and provenance. |
-| `/workspace/atmosphere` | Investigation Workspace — Atmospheric Investigator | Evidence cards for candidate mechanisms (`?mech=moisture`, `convection`, `dust`) and present-day EarthCARE vertical profile context. |
-| `/workspace/regional` | Investigation Workspace — Regional Comparison | Side-by-side comparison across Western, Central, and Eastern Sahel (provisional subregions) with partial-failure resilience. |
-| `/report` | Evidence Report | Six-section printable/exportable scientific summary assembled from the workspace's applied results. |
+| `VITE_USE_MOCK` | `true` for mock data, `false` for a live backend | `true` |
+| `VITE_API_BASE_URL` | Backend origin when `VITE_USE_MOCK=false` | `https://api.example.org` |
+| `VITE_MOCK_SCENARIO` | Mock scenario: `success`, `loading`, `no_data`, `not_verified`, `insufficient`, `non_significant`, `error` | `success` |
+| `VITE_MAP_TILE_URL` | Map tile URL with `{z}`, `{x}`, `{y}` | NASA GIBS or MapTiler |
+| `VITE_MAP_ATTRIBUTION` | Attribution text shown on the map | `NASA GIBS` |
 
-`/workspace` redirects to `/workspace/trend` while preserving query parameters; unknown paths redirect to `/`.
-
----
-
-## Deployment Summary
-
-EarthSignal builds to a static single-page application in `dist/` (`npm run build`) and can be hosted on any static host that supports SPA history rewrites (configuration is provided for **Vercel** via `vercel.json` and **Netlify** via `public/_redirects` and `public/_headers`).
-
-- **Build-time environment variables:** All `VITE_*` variables (`VITE_USE_MOCK`, `VITE_API_BASE_URL`, `VITE_MAP_TILE_URL`, `VITE_MAP_ATTRIBUTION`) are embedded by Vite during `npm run build`, not read at runtime. Set them in your hosting provider's build settings and trigger a fresh build whenever they change.
-- **Security headers & CSP:** Both `vercel.json` and `public/_headers` ship with a strict production `Content-Security-Policy` allowing `'self'`, the configured NASA GIBS tile host (`https://gibs.earthdata.nasa.gov`), and `blob:` for WebGL/map workers. See `INTEGRATION.md` for adding your live backend origin to `connect-src` and for the opt-in mock-mode CSP variant if you deploy a mock preview.
-- **Privacy:** No login, no cookies, and no analytics are enabled by default. See [`docs/privacy.md`](docs/privacy.md).
+The security headers allow only the app's own origin, the configured tile host, and `blob:` workers. When you connect a live backend, add its origin to `connect-src`. See [`INTEGRATION.md`](INTEGRATION.md) for the going-live checklist.
 
 ---
 
-## Project Status & Documentation
+## Project structure
 
-- **Status:** MVP (illustrative mock mode default; ready for live backend integration).
-- **Known Limitations:** See [`docs/known-limitations.md`](docs/known-limitations.md) for all current data, boundary, variable, and browser limitations.
-- **Further Documentation:**
-  - [`CONTRIBUTING.md`](CONTRIBUTING.md) — Contribution rules, module placement, and PR review checklist
-  - [`INTEGRATION.md`](INTEGRATION.md) — Backend API contract, going-live checklist, and contract tests
-  - [`docs/testing.md`](docs/testing.md) — Automated and manual testing strategy
-  - [`docs/accessibility-audit.md`](docs/accessibility-audit.md) — Dated WCAG 2.2 AA audit checklist and ARIA verification notes
-  - [`docs/decisions.md`](docs/decisions.md) — Architectural and scientific decision log (`Decided` and `Open`)
-  - [`docs/release-checklist.md`](docs/release-checklist.md) — Pre-release verification checklist
-  - [`docs/privacy.md`](docs/privacy.md) — Privacy and zero-tracking posture
+```
+src/
+├── app/           Router, environment validation, error boundaries
+├── components/    Reusable UI and domain components (badges, banners, states)
+├── features/      Screens: overview, trend, atmosphere, regional, report
+├── maps/          MapLibre globe, study area map, regional map, boundaries
+├── charts/        Time series, anomaly, and comparison charts with accessible tables
+├── services/      API client, Zod schemas, and mock fixtures
+├── test/          Vitest suites covering routes, states, charts, and maps
+docs/              Decisions, limitations, privacy, accessibility, testing
+e2e/               Playwright specs
+scripts/           Contract check and contrast verification
+```
 
 ---
 
-## Attribution & License
+## Documentation
 
-Data attribution: NASA Earthdata, NASA GES DISC, NASA GIBS. EarthCARE: ESA/JAXA.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md): branching, PR flow, and review checklist
+- [`INTEGRATION.md`](INTEGRATION.md): backend API contract and going-live steps
+- [`docs/known-limitations.md`](docs/known-limitations.md): current data, boundary, and browser limits
+- [`docs/decisions.md`](docs/decisions.md): decision log (decided, open, or deferred)
+- [`docs/testing.md`](docs/testing.md): testing strategy
+- [`docs/accessibility-audit.md`](docs/accessibility-audit.md): WCAG 2.2 AA checklist
+- [`docs/privacy.md`](docs/privacy.md): privacy and zero-tracking posture
+- [`docs/release-checklist.md`](docs/release-checklist.md): pre-release verification
 
-=======
-# earthsignal
->>>>>>> 14494f257bc8d4e846ccec3d8114c6db8a23fa4c
+---
+
+## Status
+
+EarthSignal is an **MVP**. The interface and mock data are complete, and the app is ready for live backend integration. Scientific results shown in mock mode are illustrative and do not represent findings.
+
+## Data attribution
+
+NASA Earthdata, NASA GES DISC, and NASA GIBS. EarthCARE: ESA/JAXA. Results do not imply NASA or ESA endorsement.
+
+## License
+
+To be decided by the project owner.
