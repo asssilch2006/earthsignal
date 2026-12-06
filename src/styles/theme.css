@@ -1,0 +1,391 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   EarthSignal — Bioluminescence Design System (Tailwind v4 CSS-first @theme)
+   Dark theme only · NASA Space Apps Challenge 2026
+   Strict constraints:
+     - No hex codes outside this Bioluminescence palette anywhere in src/
+     - No gradients, glow, blur, or glassmorphism
+     - Chart series: aqua (#00B8FF), gold (#FFD166), pearl (#F2F5F7) only
+       (lilac #B388FF and mint #2DFFD0 are strictly excluded from chart series)
+     - Only seven approved CSS transitions; all disabled under reduced motion
+   ============================================================================ */
+
+@theme {
+  /* Typography */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Type Scale (nothing below 12px) */
+  --text-page-title: 2rem;      /* 32px */
+  --text-section: 1.5rem;       /* 24px */
+  --text-card-title: 1.125rem;  /* 18px */
+  --text-body: 1rem;            /* 16px */
+  --text-secondary: 0.875rem;   /* 14px */
+  --text-label: 0.75rem;        /* 12px */
+
+  /* Bioluminescence Palette Tokens */
+  --color-bg: #04161A;
+  --color-surface: #0B2228;
+  --color-text: #F2F5F7;
+  --color-text-secondary: #B5C8CE;
+  --color-text-muted: #8FA8AF;
+  --color-brand: #00B8FF;
+  --color-focus: #00B8FF;
+  --color-atmosphere: #00B8FF;
+  --color-supporting: #2DFFD0;
+  --color-warning: #FFD166;
+  --color-contradictory: #FFD166;
+  --color-error: #FF7A59;
+  --color-high-risk: #FF7A59;
+  --color-lilac: #B388FF;
+  --color-control-border: #5C8A94;
+  --color-decorative-border: #3E6B75;
+  --color-on-brand: #0A0A0A;
+
+  /* Chart Trio Tokens (aqua / gold / pearl — no lilac, no mint) */
+  --color-chart-1: #00B8FF;
+  --color-chart-2: #FFD166;
+  --color-chart-3: #F2F5F7;
+
+  /* Spacing Scale (4px base: 4, 8, 12, 16, 24, 32, 48) */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-12: 48px;
+
+  /* Radius Scale */
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-pill: 9999px;
+}
+
+:root {
+  --bg: #04161A;
+  --surface: #0B2228;
+  --text: #F2F5F7;
+  --text-secondary: #B5C8CE;
+  --text-muted: #8FA8AF;
+  --brand: #00B8FF;
+  --focus: #00B8FF;
+  --atmosphere: #00B8FF;
+  --supporting: #2DFFD0;
+  --warning: #FFD166;
+  --contradictory: #FFD166;
+  --error: #FF7A59;
+  --high-risk: #FF7A59;
+  --lilac: #B388FF;
+  --control-border: #5C8A94;
+  --decorative-border: #3E6B75;
+  --on-brand: #0A0A0A;
+
+  --chart-series-1: #00B8FF;
+  --chart-series-2: #FFD166;
+  --chart-series-3: #F2F5F7;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-pill: 9999px;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow-x: clip;
+  }
+
+  /* Display headings use Space Grotesk; UI, body, and values use Inter */
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  /* WCAG 2.2 AA Focus Ring: 2px #00B8FF with 2px offset */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+   Flat Scientific Surfaces (zero gradients, zero glow, zero blur)
+   ============================================================================ */
+
+.surface-hero {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-card);
+}
+
+.surface-card {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--decorative-border);
+  border-radius: var(--radius-card);
+}
+
+.surface-card-elevated {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-card);
+}
+
+.surface-subcard {
+  background-color: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--decorative-border);
+  border-radius: var(--radius-card);
+}
+
+.surface-selected {
+  border: 2px solid var(--brand);
+}
+
+/* ============================================================================
+   Seven Approved CSS Transitions (No Framer Motion)
+   1. Tab underline slide (150ms)
+   2. Apply-button spinner
+   3. Result fade-in (200ms)
+   4. Expander height (150ms)
+   5. Stale dim to 70% opacity
+   6. Download confirmation icon (2s)
+   7. Static skeleton
+   ============================================================================ */
+
+/* 1. Tab underline slide 150ms */
+.es-tab-underline {
+  transition: transform 150ms ease, opacity 150ms ease;
+}
+
+/* 2. Apply-button spinner */
+@keyframes es-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.es-apply-spinner {
+  animation: es-spin 700ms linear infinite;
+}
+
+/* 3. Result fade-in 200ms */
+@keyframes es-result-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.es-result-fade {
+  animation: es-result-fade-in 200ms ease-out;
+}
+
+/* 4. Expander height 150ms */
+.es-expander-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 150ms ease;
+}
+
+.es-expander-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.es-expander-inner {
+  overflow: hidden;
+}
+
+/* 5. Stale dim to 70% opacity */
+.es-stale-dim {
+  opacity: 0.7;
+  transition: opacity 150ms ease;
+}
+
+/* 6. Download confirmation icon for 2s */
+@keyframes es-download-confirm-pulse {
+  0% {
+    opacity: 0.6;
+  }
+  15%, 85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.es-download-confirm {
+  animation: es-download-confirm-pulse 2s ease-out;
+}
+
+/* 7. Static skeleton (zero pulse/shimmer) */
+.es-skeleton {
+  background-color: var(--surface);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
+}
+
+/* Reduced-motion-aware UI micro-transitions */
+.es-chevron {
+  transition: transform 150ms ease;
+}
+
+.es-switch-thumb {
+  transition: transform 150ms ease;
+}
+
+/* Visible horizontal scroll affordance for overflowing tab/pill rows on tablet & mobile */
+.es-scroll-row {
+  scrollbar-width: thin;
+  scrollbar-color: var(--control-border) var(--bg);
+}
+
+.es-scroll-row::-webkit-scrollbar {
+  height: 6px;
+}
+
+.es-scroll-row::-webkit-scrollbar-track {
+  background: var(--bg);
+  border-radius: 9999px;
+}
+
+.es-scroll-row::-webkit-scrollbar-thumb {
+  background: var(--control-border);
+  border-radius: 9999px;
+}
+
+/* Disable all motion under prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .es-tab-underline,
+  .es-expander-grid,
+  .es-stale-dim,
+  .es-chevron,
+  .es-switch-thumb {
+    transition: none !important;
+  }
+
+  .es-apply-spinner,
+  .es-result-fade,
+  .es-download-confirm {
+    animation: none !important;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print stylesheet for Scientific Investigation Report (/report) */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 20mm;
+    @bottom-center {
+      content: "EarthSignal · Sahel rainfall 1998–2025 · Page " counter(page);
+      font-size: 9pt;
+      color: #04161A;
+    }
+  }
+
+  html,
+  body {
+    background: white !important;
+    color: #04161A !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-report-sheet,
+  .print-report-sheet section,
+  .print-report-sheet article,
+  .print-report-sheet div,
+  .print-report-sheet header,
+  .surface-hero,
+  .surface-card,
+  .surface-card-elevated,
+  .surface-subcard {
+    background: white !important;
+    color: #04161A !important;
+    border-color: #5C8A94 !important;
+  }
+
+  .print-report-sheet h1,
+  .print-report-sheet h2,
+  .print-report-sheet h3,
+  .print-report-sheet h4,
+  .print-report-sheet p,
+  .print-report-sheet span,
+  .print-report-sheet li,
+  .print-report-sheet dt,
+  .print-report-sheet dd,
+  .print-report-sheet th,
+  .print-report-sheet td,
+  .print-report-sheet caption,
+  .print-report-sheet a {
+    color: #04161A !important;
+  }
+
+  .print-report-sheet table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  .print-report-sheet thead {
+    display: table-header-group;
+  }
+
+  .print-report-sheet tfoot {
+    display: table-footer-group;
+  }
+
+  .print-report-sheet tr,
+  .print-report-sheet .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-report-sheet canvas,
+  .print-report-sheet svg {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
