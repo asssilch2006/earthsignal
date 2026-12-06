@@ -138,7 +138,3 @@ EarthSignal is an **MVP**. The interface and mock data are complete, and the app
 ## Data attribution
 
 NASA Earthdata, NASA GES DISC, and NASA GIBS. EarthCARE: ESA/JAXA. Results do not imply NASA or ESA endorsement.
-
-## License
-
-To be decided by the project owner.
