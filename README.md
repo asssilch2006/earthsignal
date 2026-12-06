@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # EarthSignal
 
 EarthSignal is a scientific Earth-observation web application for investigating multi-decadal precipitation trends, regional differences, and candidate atmospheric mechanisms across the African Sahel over the **1998–2025** observation window. Built as an accessible, dark-theme frontend with strict provenance tracking and explicit uncertainty reporting, it pairs interactive maps, statistical time-series charts, and a structured scientific Evidence Report without requiring login, cookies, or tracking.
@@ -92,3 +93,6 @@ EarthSignal builds to a static single-page application in `dist/` (`npm run buil
 
 Data attribution: NASA Earthdata, NASA GES DISC, NASA GIBS. EarthCARE: ESA/JAXA.
 
+=======
+# earthsignal
+>>>>>>> 14494f257bc8d4e846ccec3d8114c6db8a23fa4c
